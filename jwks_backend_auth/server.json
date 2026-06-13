@@ -1,0 +1,28 @@
+{
+    "name":"jwks_auth",
+    "web":{
+        "http":{
+            "enable":true,
+            "host":"127.0.0.1",
+            "port":61921
+        },
+        "rewrites":{
+            "enable":true,
+            "rules":[
+                {
+                    "regex":"^/(.*)$",
+                    "replacement":"/index.cfm/$1"
+                }
+            ]
+        }
+    },
+    "app":{
+        "cfengine":"lucee@7"
+    },
+    "jvm":{
+        "heapSize":"512",
+        "javaVersion":"openjdk21_jre",
+        "args":"-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8888"
+    },
+    "scripts":{}
+}
